@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes | Kerala Farmer AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f6ec;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #2e7d32;
+        }
+
+        .filter-form {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        select, button {
+            padding: 10px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #f9a825;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .scheme-card {
+            background: #eef4e9;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .scheme-name {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .scheme-category {
+            color: orange;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .scheme-detail {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+
+        <h1>🌾 Government Schemes for Farmers</h1>
+
+        <!-- FILTER FORM -->
+        <form method="POST" class="filter-form" id="filterForm">
+
+            <select name="crop">
+                <option value="All">All Crops</option>
+                {% for c in crops %}
+                <option value="{{ c }}" {% if selected.crop == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="category">
+                <option value="All">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {% if selected.category == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Filter</button>
+            <button type="button" class="reset-btn" onclick="resetFilters()">Reset</button>
+
+        </form>
+
+        <!-- SCHEMES -->
+        {% if schemes %}
+        <div class="scheme-grid">
+
+            {% for scheme in schemes %}
+            <div class="scheme-card">
+
+                <div class="scheme-name">{{ scheme.name }}</div>
+                <div class="scheme-category">{{ scheme.category }}</div>
+
+                <div>{{ scheme.description }}</div>
+
+                <div class="scheme-detail"><b>Benefits:</b> {{ scheme.benefits }}</div>
+                <div class="scheme-detail"><b>Eligibility:</b> {{ scheme.eligibility }}</div>
+                <div class="scheme-detail"><b>Apply by:</b> {{ scheme.application_deadline }}</div>
+
+                {% if scheme.crop != 'All' %}
+                <div class="scheme-detail"><b>Crop:</b> {{ scheme.crop }}</div>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+        <p>No schemes found.</p>
+        {% endif %}
+
+    </div>
+</div>
+
+<script>
+function resetFilters() {
+    document.querySelector('select[name="crop"]').value = 'All';
+    document.querySelector('select[name="category"]').value = 'All';
+    document.getElementById('filterForm').submit();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm History | Kerala Farmer AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f6ec; }
+        .navbar { background: #1e4620; padding: 1rem 2rem; color: white; display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .navbar a { color: #ffd966; text-decoration: none; margin-left: 1.5rem; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 32px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        h1 { color: #2a5a2a; }
+        .form-group { margin-bottom: 1rem; }
+        select, input { width: 100%; padding: 0.8rem; border-radius: 60px; border: 1px solid #ccc; }
+        button { background: #F9A825; border: none; padding: 0.8rem; border-radius: 60px; font-weight: bold; cursor: pointer; width: 100%; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #2e7d32; color: white; }
+        .back-btn { display: inline-block; margin-top: 1rem; color: #2a5a2a; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    </style>
+</head>
+<body>
+<div class="navbar"><div><i class="fas fa-leaf"></i> Kerala Farmer AI</div><div><a href="/dashboard">Home</a></div></div>
+<div class="container">
+    <div class="card">
+        <h1><i class="fas fa-history"></i> Farm History Tracker</h1>
+        <p>Record and track your farming activities</p>
+        <form method="POST">
+            <div class="grid-2">
+                <div class="form-group"><label>Crop</label><select name="crop" required>{% for c in crops %}<option>{{ c }}</option>{% endfor %}</select></div>
+                <div class="form-group"><label>Area (acres)</label><input type="number" step="0.1" name="area" required></div>
+                <div class="form-group"><label>Yield (kg)</label><input type="number" step="0.1" name="yield_kg" required></div>
+                <div class="form-group"><label>Season</label><select name="season" required>{% for s in seasons %}<option>{{ s }}</option>{% endfor %}</select></div>
+            </div>
+            <button type="submit"><i class="fas fa-save"></i> Save Record</button>
+        </form>
+    </div>
+
+    {% if history %}
+    <div class="card">
+        <h2><i class="fas fa-list"></i> Your Farm Records</h2>
+        <table>
+            <thead><tr><th>Date</th><th>Crop</th><th>Area</th><th>Yield</th><th>Season</th></tr></thead>
+            <tbody>
+                {% for h in history %}
+                <tr>
+                    <td>{{ h.date }}</td>
+                    <td>{{ h.crop }}</td>
+                    <td>{{ h.area }} acres</td>
+                    <td>{{ h.yield_kg }} kg</td>
+                    <td>{{ h.season }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    <a href="/dashboard" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+</body>
+</html>

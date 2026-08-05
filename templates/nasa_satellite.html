@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Satellite - Kerala Farmer AI</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; overflow: hidden; }
+        .header { background: #0b3d5f; color: white; padding: 20px; text-align: center; }
+        .content { padding: 30px; }
+        select, button { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; }
+        button { background: #0b3d5f; color: white; border: none; cursor: pointer; font-weight: bold; }
+        .satellite-img { max-width: 100%; border-radius: 10px; margin-top: 20px; }
+        .error { background: #ffebee; color: #c62828; padding: 12px; border-radius: 8px; }
+        .info { background: #e8f0fe; padding: 12px; border-radius: 8px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛰️ NASA Satellite Crop Monitoring</h1>
+            <p>Real-time satellite imagery for Kerala districts</p>
+        </div>
+        <div class="content">
+            <form method="POST">
+                <label>Select District:</label>
+                <select name="district" required>
+                    <option value="">-- Choose --</option>
+                    {% for d in districts %}
+                        <option value="{{ d }}" {% if selected_district == d %}selected{% endif %}>{{ d }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Load Satellite Image</button>
+            </form>
+            {% if error %}
+                <div class="error">⚠️ {{ error }}</div>
+            {% endif %}
+            {% if image_url %}
+                <h3>True Color Satellite: {{ selected_district }}</h3>
+                <img src="{{ image_url }}" class="satellite-img" alt="NASA satellite view">
+                <div class="info">
+                    <strong>ℹ️</strong> Image from NASA GIBS (VIIRS True Color). Updated daily.<br>
+                    If image appears blank, clouds may be covering the area.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

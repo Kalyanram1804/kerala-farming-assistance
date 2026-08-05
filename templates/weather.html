@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast | Kerala Farmer AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f6ec; color: #1a3a1a; }
+        .navbar { background: #1e4620; padding: 1rem 2rem; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .navbar a { color: #ffd966; text-decoration: none; margin-left: 1.5rem; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 32px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        h1 { color: #2a5a2a; margin-bottom: 0.5rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { font-weight: 600; display: block; margin-bottom: 0.4rem; }
+        select { width: 100%; padding: 0.8rem; border-radius: 60px; border: 1px solid #ccc; font-size: 1rem; }
+        button { background: #F9A825; border: none; padding: 0.8rem; border-radius: 60px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; }
+        .current-weather { background: linear-gradient(135deg, #2e7d32, #1b5e20); color: white; border-radius: 24px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .weather-icon { font-size: 4rem; text-align: center; }
+        .temp { font-size: 3rem; font-weight: bold; }
+        .forecast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .forecast-card { background: #eef4e9; border-radius: 16px; padding: 1rem; text-align: center; }
+        .forecast-date { font-weight: bold; margin-bottom: 0.5rem; color: #2e7d32; }
+        .advice-box { background: #fff3e0; border-left: 4px solid #F9A825; padding: 1rem; border-radius: 12px; margin-top: 1rem; }
+        .advice-list { list-style: none; padding-left: 0; }
+        .advice-list li { padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+        .alert { background: #ffebee; color: #c62828; padding: 1rem; border-radius: 12px; margin-top: 1rem; border-left: 4px solid #c62828; }
+        .back-btn { display: inline-block; margin-top: 1rem; color: #2a5a2a; text-decoration: none; }
+        .rain-prob { background: #2196f3; color: white; border-radius: 20px; padding: 0.2rem 0.6rem; font-size: 0.8rem; display: inline-block; margin-top: 0.5rem; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } .navbar { flex-direction: column; gap: 0.5rem; } }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div><i class="fas fa-leaf"></i> Kerala Farmer AI</div>
+    <div>
+        <a href="/dashboard">Home</a>
+        <a href="/crop_recommendation">Crop Advisor</a>
+        <a href="/yield_predictor">Yield Predictor</a>
+        <a href="/soil_analysis">Soil Analysis</a>
+        <a href="/fertilizer_advisor">Fertilizer Advisor</a>
+        <a href="/weather">Weather</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h1><i class="fas fa-cloud-sun-rain"></i> Weather Forecast & Farming Advice</h1>
+        <p>Get real-time weather data and irrigation recommendations for your district</p>
+        <form method="POST">
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> Select District</label>
+                <select name="district" required>
+                    <option value="">Select a district</option>
+                    {% for d in districts %}
+                    <option value="{{ d }}">{{ d }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit"><i class="fas fa-cloud-sun"></i> Get Weather Forecast</button>
+        </form>
+
+        {% if error %}
+        <div class="alert">
+            <i class="fas fa-exclamation-triangle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if weather %}
+        <!-- Current Weather -->
+        <div class="current-weather">
+            <div class="grid-2">
+                <div>
+                    <h2><i class="fas fa-map-marker-alt"></i> {{ weather.district }}</h2>
+                    <div class="temp">{{ weather.temp }}°C</div>
+                    <div>Feels like: {{ weather.feels_like }}°C</div>
+                    <div><i class="fas fa-tint"></i> Humidity: {{ weather.humidity }}%</div>
+                    <div><i class="fas fa-wind"></i> Wind: {{ weather.wind_speed }} m/s</div>
+                    <div><i class="fas fa-cloud"></i> Clouds: {{ weather.clouds }}%</div>
+                    <div><i class="fas fa-gauge-high"></i> Pressure: {{ weather.pressure }} hPa</div>
+                </div>
+                <div class="weather-icon">
+                    <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="{{ weather.description }}">
+                    <div style="text-transform: capitalize;">{{ weather.description }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Farming Advice -->
+        <div class="advice-box">
+            <h3><i class="fas fa-leaf"></i> 🌾 Farming Advice</h3>
+            <ul class="advice-list">
+                {% for a in weather.advice %}
+                <li><i class="fas fa-check-circle" style="color: #2e7d32;"></i> {{ a }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        {% if forecast %}
+        <h3 style="margin: 1.5rem 0 1rem;"><i class="fas fa-calendar-week"></i> 5-Day Forecast</h3>
+        <div class="forecast-grid">
+            {% for day in forecast %}
+            <div class="forecast-card">
+                <div class="forecast-date">{{ day.date }}</div>
+                <img src="https://openweathermap.org/img/wn/{{ day.icon }}.png" alt="{{ day.description }}">
+                <div><strong>{{ day.temp_max }}°</strong> / {{ day.temp_min }}°</div>
+                <div><i class="fas fa-tint"></i> {{ day.humidity }}%</div>
+                {% if day.rain_probability > 0 %}
+                <div class="rain-prob"><i class="fas fa-cloud-rain"></i> Rain: {{ day.rain_probability }}%</div>
+                {% endif %}
+                <div style="font-size: 0.8rem; text-transform: capitalize;">{{ day.description }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Irrigation Decision Support -->
+        <div class="advice-box" style="margin-top: 1rem; background: #e8f5e9;">
+            <h3><i class="fas fa-droplet"></i> 💧 Irrigation Decision Support</h3>
+            <p><strong>When to irrigate?</strong></p>
+            {% if forecast and forecast[0].rain_probability > 60 %}
+            <p><i class="fas fa-cloud-rain"></i> <strong>Delay irrigation</strong> – Rain expected in next 24-48 hours.</p>
+            {% elif forecast and forecast[0].rain_probability > 30 %}
+            <p><i class="fas fa-cloud-sun-rain"></i> <strong>Reduce irrigation</strong> – Light rain possible. Apply 50-70% of normal water.</p>
+            {% elif weather.temp > 35 %}
+            <p><i class="fas fa-temperature-high"></i> <strong>Increase irrigation</strong> – High temperatures increase evaporation. Water early morning or evening.</p>
+            {% else %}
+            <p><i class="fas fa-check-circle"></i> <strong>Normal irrigation schedule</strong> – No rain expected. Follow regular watering routine.</p>
+            {% endif %}
+            <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;">
+                <i class="fas fa-info-circle"></i> Tip: Water between 6-8 AM to reduce evaporation and prevent fungal diseases.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+    <a href="/dashboard" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+</body>
+</html>

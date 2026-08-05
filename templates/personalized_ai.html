@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized AI Advisor | Kerala Farmer AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f6ec; color: #1a3a1a; }
+        .navbar { background: #1e4620; padding: 1rem 2rem; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .navbar a { color: #ffd966; text-decoration: none; margin-left: 1.5rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 32px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        h1 { color: #2a5a2a; margin-bottom: 0.5rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { font-weight: 600; display: block; margin-bottom: 0.4rem; }
+        select, input { width: 100%; padding: 0.8rem; border-radius: 60px; border: 1px solid #ccc; font-size: 1rem; }
+        button { background: #F9A825; border: none; padding: 0.8rem; border-radius: 60px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; margin-top: 0.5rem; }
+        .advice-box { background: #eef4e9; border-radius: 24px; padding: 1.5rem; margin-top: 1.5rem; line-height: 1.6; }
+        .alert { background: #ffebee; color: #c62828; padding: 1rem; border-radius: 12px; margin-top: 1rem; border-left: 4px solid #c62828; }
+        .back-btn { display: inline-block; margin-top: 1rem; color: #2a5a2a; text-decoration: none; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 1rem; }
+        .btn-group button { margin-top: 0; }
+        .btn-secondary { background: #4caf50; color: white; }
+        .btn-translate { background: #2196f3; color: white; }
+        @media (max-width: 768px) { .navbar { flex-direction: column; gap: 0.5rem; } .grid-2 { grid-template-columns: 1fr; } .btn-group { flex-direction: column; } }
+        .ai-badge { background: #2e7d3220; color: #2e7d32; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; display: inline-block; margin-left: 0.5rem; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div><i class="fas fa-leaf"></i> Kerala Farmer AI</div>
+    <div>
+        <a href="/dashboard">Home</a>
+        <a href="/crop_recommendation">Crop Advisor</a>
+        <a href="/yield_predictor">Yield Predictor</a>
+        <a href="/soil_analysis">Soil Analysis</a>
+        <a href="/fertilizer_advisor">Fertilizer Advisor</a>
+        <a href="/weather">Weather</a>
+        <a href="/chatbot">AI Assistant</a>
+        <a href="/personalized_ai">Personalized AI</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h1><i class="fas fa-robot"></i> Personalized AI Advisor <span class="ai-badge"><i class="fas fa-brain"></i> Groq AI</span></h1>
+        <p>Enter your farm details and get custom‑tailored advice from our AI assistant.</p>
+        <form method="POST" id="adviceForm">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> District</label>
+                    <select name="district" required>
+                        <option value="">Select district</option>
+                        {% for d in districts %}
+                        <option value="{{ d }}">{{ d }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-seedling"></i> Crop</label>
+                    <select name="crop" required>
+                        <option value="">Select crop</option>
+                        {% for c in crops %}
+                        <option value="{{ c }}">{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Season</label>
+                    <select name="season" required>
+                        <option value="">Select season</option>
+                        {% for s in seasons %}
+                        <option value="{{ s }}">{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-vector-square"></i> Area (acres)</label>
+                    <input type="number" step="0.1" name="area" placeholder="e.g., 2.5" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-weight-hanging"></i> Expected yield (kg/acre)</label>
+                    <input type="number" step="any" name="yield" placeholder="Optional – if you know">
+                </div>
+            </div>
+            <button type="submit"><i class="fas fa-magic"></i> Generate Personalized Advice</button>
+        </form>
+
+        {% if error %}
+        <div class="alert">
+            <i class="fas fa-exclamation-triangle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if advice %}
+        <div class="advice-box" id="adviceContainer">
+            <h3><i class="fas fa-chalkboard-user"></i> Your Personalized Farming Advice</h3>
+            <div id="adviceText" style="margin-top: 1rem; white-space: pre-wrap;">{{ advice }}</div>
+            <div class="btn-group">
+                <button id="downloadBtn" class="btn-secondary"><i class="fas fa-download"></i> Download Advice (TXT)</button>
+                <button id="translateBtn" class="btn-translate"><i class="fas fa-language"></i> Translate to മലയാളം</button>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #666;"><i class="fas fa-info-circle"></i> This advice was generated using AI models and your farm inputs.</p>
+        </div>
+        {% endif %}
+    </div>
+    <a href="/dashboard" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+<script>
+    // Wait for DOM to fully load
+    document.addEventListener('DOMContentLoaded', function() {
+        const downloadBtn = document.getElementById('downloadBtn');
+        const translateBtn = document.getElementById('translateBtn');
+        const adviceDiv = document.getElementById('adviceText');
+
+        if (!adviceDiv) return; // no advice yet
+
+        let originalEnglish = adviceDiv.innerText;
+        let currentLang = 'en';  // 'en' or 'ml'
+
+        // Download button
+        if (downloadBtn) {
+            downloadBtn.addEventListener('click', function() {
+                const textToDownload = adviceDiv.innerText;
+                const blob = new Blob([textToDownload], {type: 'text/plain'});
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'farming_advice.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            });
+        }
+
+        // Translate button
+        if (translateBtn) {
+            translateBtn.addEventListener('click', async function() {
+                const targetLang = (currentLang === 'en') ? 'ml' : 'en';
+                const textToTranslate = adviceDiv.innerText;
+
+                // Disable button and show loading
+                translateBtn.disabled = true;
+                const originalText = translateBtn.innerHTML;
+                translateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Translating...';
+
+                try {
+                    const response = await fetch('/translate_advice', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text: textToTranslate, target_lang: targetLang })
+                    });
+                    const data = await response.json();
+                    if (data.translated) {
+                        adviceDiv.innerText = data.translated;
+                        currentLang = targetLang;
+                        // Update button text
+                        if (currentLang === 'en') {
+                            translateBtn.innerHTML = '<i class="fas fa-language"></i> Translate to മലയാളം';
+                        } else {
+                            translateBtn.innerHTML = '<i class="fas fa-language"></i> Translate to English';
+                        }
+                    } else {
+                        alert('Translation failed: ' + (data.error || 'Unknown error'));
+                    }
+                } catch (err) {
+                    console.error('Translation error:', err);
+                    alert('Error connecting to translation service.');
+                } finally {
+                    translateBtn.disabled = false;
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yield Predictor | Kerala Farmer AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f6ec; color: #1a3a1a; }
+
+        .navbar {
+            background: #1e4620;
+            padding: 1rem 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar a { color: #ffd966; text-decoration: none; margin-left: 1.5rem; }
+
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        h1 { color: #2a5a2a; }
+
+        .form-group { margin-bottom: 1.2rem; }
+
+        label { font-weight: 600; display: block; margin-bottom: 0.4rem; }
+
+        small { font-size: 0.75rem; color: #666; }
+
+        select, input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 60px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        button {
+            background: #F9A825;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #2a5a2a;
+            text-decoration: none;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .ai-badge {
+            background: #2e7d3220;
+            color: #2e7d32;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+
+        .alert {
+            background: #ffebee;
+            color: #c62828;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            border-left: 4px solid #c62828;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div><i class="fas fa-leaf"></i> Kerala Farmer AI</div>
+    <div>
+        <a href="/dashboard">Home</a>
+        <a href="/crop_recommendation">Crop Advisor</a>
+        <a href="/soil_analysis">Soil Analysis</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+
+        <h1>
+            <i class="fas fa-chart-simple"></i> Yield Predictor
+            <span class="ai-badge"><i class="fas fa-brain"></i> Random Forest ML</span>
+        </h1>
+
+        <p>Estimate your harvest and potential earnings using ML</p>
+
+        <form method="POST">
+            <div class="grid-2">
+
+                <div class="form-group">
+                    <label>Crop</label>
+                    <select name="crop" required>
+                        {% for c in crops %}
+                        <option>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Area (acres)</label>
+                    <input type="number" step="0.1" name="area" required>
+                    <small>Converted internally to hectares (1 hectare = 2.47 acres)</small>
+                </div>
+
+                <div class="form-group">
+                    <label>District</label>
+                    <select name="district" required>
+                        {% for d in districts %}
+                        <option>{{ d }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Season</label>
+                    <select name="season" required>
+                        {% for s in seasons %}
+                        <option>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                <i class="fas fa-calculator"></i> Predict Yield
+            </button>
+        </form>
+
+        {% if error %}
+        <div class="alert">
+            <i class="fas fa-exclamation-triangle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if prediction %}
+        <div class="result-box">
+            <h3>📊 Prediction Results</h3>
+
+            <div class="grid-2" style="margin-top: 1rem;">
+
+                <div>
+                    <i class="fas fa-seedling"></i><br>
+                    <strong>{{ prediction.crop }}</strong><br>Crop
+                </div>
+
+                <div>
+                    <i class="fas fa-vector-square"></i><br>
+                    <strong>{{ prediction.area }} acres</strong><br>Area
+                </div>
+
+                <div>
+                    <i class="fas fa-weight-hanging"></i><br>
+                    <strong>{{ prediction.yield_mt }} MT</strong><br>
+                    <small>(≈ {{ prediction.yield_kg }} kg)</small><br>
+                    Expected Yield
+                </div>
+
+                <div>
+                    <i class="fas fa-rupee-sign"></i><br>
+                    <strong>₹{{ prediction.value_rupees }}</strong><br>
+                    Estimated Value
+                </div>
+
+            </div>
+
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                🎯 Model: Random Forest |
+                Units standardized (acres → hectares, MT → kg)
+            </p>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+    <a href="/dashboard" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Kerala Farmer AI – Practical Agri Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7f2;
+      color: #1a2e1c;
+    }
+    .glass-nav {
+      background: #1e4620;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #ffd966;
+    }
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffd966;
+    }
+    .logo span { font-size: 0.8rem; color: #c8e6c5; display: block; }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+    .hero {
+      background: #2a5a2e;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero h2 { font-size: 2rem; }
+    .hero p { max-width: 700px; margin: 0.5rem auto; opacity: 0.9; }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 1.5rem 0 1rem 2rem;
+      border-left: 5px solid #F9A825;
+      padding-left: 1rem;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      padding: 0 2rem 2rem 2rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: 0.2s;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+      border: 1px solid #e0e8dc;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border-color: #F9A825;
+    }
+    .card-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .feature-card p { font-size: 0.75rem; color: #4a5e4a; }
+    .status-badge {
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.65rem;
+      border-radius: 20px;
+      padding: 0.2rem 0.6rem;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    .footer {
+      background: #0e2a10;
+      color: #cfe6cb;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+    }
+    .feedback-form input, .feedback-form textarea {
+      width: 100%;
+      padding: 6px;
+      margin-bottom: 6px;
+      border-radius: 16px;
+      border: 1px solid #ccc;
+      font-size: 0.8rem;
+    }
+    .feedback-form button {
+      background: #F9A825;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .glass-nav { flex-direction: column; gap: 0.5rem; }
+      .feature-grid { padding: 0 1rem; }
+      .section-title { margin-left: 1rem; }
+      .hero h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="glass-nav">
+  <div class="logo"><h1>🌾 Kerala Farmer AI</h1><span>practical tools for every farm</span></div>
+  <div class="nav-links">
+    <a href="/dashboard">Home</a>
+    <a href="/chatbot">AI Chat</a>
+    <a href="/weather">Weather</a>
+    <a href="/government_schemes">Schemes</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h2>Farming decisions made simple</h2>
+  <p>Get crop advice, yield estimates, soil analysis, and government schemes – all in one place.</p>
+</div>
+
+<h2 class="section-title"><i class="fas fa-tools"></i> Farmer Tools</h2>
+<div class="feature-grid">
+  <a href="/crop_recommendation" class="feature-card">
+    <div class="card-icon">🌾</div>
+    <h3>Crop Recommendation</h3>
+    <p>Which crop to plant, based on your district, season, and land.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <a href="/yield_predictor" class="feature-card">
+    <div class="card-icon">📊</div>
+    <h3>Yield Predictor</h3>
+    <p>Estimate harvest per acre and total income.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <a href="/soil_analysis" class="feature-card">
+    <div class="card-icon">🧪</div>
+    <h3>Soil Analysis</h3>
+    <p>Know your soil NPK, pH, and organic carbon.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <a href="/fertilizer_advisor" class="feature-card">
+    <div class="card-icon">🌿</div>
+    <h3>Fertilizer Advisor</h3>
+    <p>Right fertilizer, right quantity.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <a href="/weather" class="feature-card">
+    <div class="card-icon">🌦️</div>
+    <h3>Weather + Alerts</h3>
+    <p>Current weather and 5‑day forecast.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <a href="/government_schemes" class="feature-card">
+    <div class="card-icon">🏛️</div>
+    <h3>Government Schemes</h3>
+    <p>Find subsidies, insurance, and support.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <a href="/chatbot" class="feature-card">
+    <div class="card-icon">💬</div>
+    <h3>AI Assistant</h3>
+    <p>Ask any farming question – 24/7.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <a href="/personalized_ai" class="feature-card">
+    <div class="card-icon">🧠</div>
+    <h3>Personalized AI Advice</h3>
+    <p>Get tailored suggestions for your farm.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+
+  <a href="/nasa_satellite" class="feature-card">
+    <div class="card-icon">----</div>
+    <h3>View satelite image</h3>
+    <p>Get an idea about your area.</p>
+    <span class="status-badge">✅ active</span>
+  </a>
+  <!-- Feedback Card -->
+  <div class="feature-card" style="background:#fff7e8;">
+    <div class="card-icon">📝</div>
+    <h3>Send Feedback</h3>
+    <p>Help us improve – your opinion matters.</p>
+    <form id="feedbackForm" class="feedback-form" style="margin-top: 8px;">
+      <input type="email" id="feedbackEmail" placeholder="Your Email" required>
+      <textarea id="feedbackMsg" rows="2" placeholder="Your feedback / suggestions..." required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="feedbackStatus" style="font-size:0.7rem; margin-top:6px;"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>🌾 Kerala Farmer AI – real tools, real help | Built for Kerala farmers</p>
+  <p><i class="fas fa-language"></i> Available in English & Malayalam</p>
+</div>
+
+<script>
+  document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('feedbackEmail').value;
+    const feedback = document.getElementById('feedbackMsg').value;
+    const statusDiv = document.getElementById('feedbackStatus');
+    statusDiv.innerHTML = 'Sending...';
+    try {
+      const formData = new FormData();
+      formData.append('email', email);
+      formData.append('feedback', feedback);
+      const res = await fetch('/submit_feedback', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (res.ok) {
+        statusDiv.innerHTML = '✅ ' + data.message;
+        document.getElementById('feedbackEmail').value = '';
+        document.getElementById('feedbackMsg').value = '';
+      } else {
+        statusDiv.innerHTML = '❌ ' + (data.error || 'Error');
+      }
+    } catch(err) {
+      statusDiv.innerHTML = '❌ Network error.';
+    }
+  });
+</script>
+</body>
+</html>

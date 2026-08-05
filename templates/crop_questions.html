@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tell Us About Your Farm | Kerala Farmer AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #f0f6ec 0%, #e8f3e4 100%);
+            min-height: 100vh;
+        }
+        .navbar { 
+            background: linear-gradient(135deg, #1e4620, #2a5a2e);
+            padding: 1rem 2rem; 
+            color: white; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .navbar a { color: #ffd966; text-decoration: none; margin-left: 1.5rem; }
+        .logo { font-size: 1.5rem; font-weight: 700; }
+        .container { max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+        .question-card { 
+            background: white; 
+            border-radius: 32px; 
+            padding: 2rem; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+        }
+        h1 { color: #2a5a2a; margin-bottom: 0.5rem; }
+        .question { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .options { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .option-btn { 
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 60px;
+            background: white;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            font-weight: 500;
+        }
+        .option-btn:hover { border-color: #F9A825; background: #fff8f0; }
+        .option-btn.selected { border-color: #F9A825; background: #F9A82520; color: #f57c00; }
+        .next-btn { 
+            background: linear-gradient(135deg, #F9A825, #f57c00);
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .next-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .back-link { display: inline-block; margin-top: 1rem; color: #2a5a2a; text-decoration: none; }
+        .progress-bar { height: 4px; background: #e0e0e0; border-radius: 2px; margin-bottom: 2rem; overflow: hidden; }
+        .progress-fill { height: 100%; background: #F9A825; width: 0%; transition: width 0.3s; }
+        .info-box {
+            background: #e8f5e9;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #2e7d32;
+        }
+        @media (max-width: 600px) { .options { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><i class="fas fa-leaf"></i> Kerala Farmer AI</div>
+    <div><a href="/dashboard">Home</a></div>
+</nav>
+
+<div class="container">
+    <div class="question-card">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <h1><i class="fas fa-comment-dots"></i> Tell us about your farm</h1>
+        <div class="info-box">
+            <i class="fas fa-robot"></i> Our AI will use your answers to provide personalized crop recommendations.
+        </div>
+        
+        <form method="POST" action="/crop_recommendation" id="questionsForm">
+            <input type="hidden" name="district" value="{{ district }}">
+            <input type="hidden" name="area" value="{{ area }}">
+            <input type="hidden" name="season" value="{{ season }}">
+            
+            <!-- Question 1: Investment -->
+            <div class="question">💰 What is your investment preference?</div>
+            <div class="options">
+                <div class="option-btn" data-field="investment" data-value="low">💸 Low Investment (₹10K-₹30K/acre)</div>
+                <div class="option-btn" data-field="investment" data-value="medium">📊 Medium Investment (₹30K-₹60K/acre)</div>
+                <div class="option-btn" data-field="investment" data-value="high">🚀 High Investment (₹60K+/acre)</div>
+            </div>
+            <input type="hidden" name="investment" id="investment" required>
+            
+            <!-- Question 2: Water Availability -->
+            <div class="question" style="margin-top: 2rem;">💧 How is water availability in your area?</div>
+            <div class="options">
+                <div class="option-btn" data-field="water" data-value="low">🌵 Low / Rain-fed only</div>
+                <div class="option-btn" data-field="water" data-value="medium">💧 Moderate (Well/Borewell)</div>
+                <div class="option-btn" data-field="water" data-value="high">🚿 High (Irrigation available)</div>
+            </div>
+            <input type="hidden" name="water" id="water" required>
+            
+            <!-- Question 3: Priority -->
+            <div class="question" style="margin-top: 2rem;">🎯 What is your primary goal?</div>
+            <div class="options">
+                <div class="option-btn" data-field="priority" data-value="quick_harvest">⏱️ Quick harvest (less than 6 months)</div>
+                <div class="option-btn" data-field="priority" data-value="high_profit">💰 High profit margin</div>
+                <div class="option-btn" data-field="priority" data-value="low_maintenance">🌿 Low maintenance / Easy to grow</div>
+                <div class="option-btn" data-field="priority" data-value="balanced">⚖️ Balanced (Profit + Sustainability)</div>
+            </div>
+            <input type="hidden" name="priority" id="priority" required>
+            
+            <button type="submit" class="next-btn" id="submitBtn" disabled>
+                <i class="fas fa-magic"></i> Get AI Recommendations
+            </button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 1rem;">
+            <a href="/crop_recommendation" class="back-link">← Back to Basic Info</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const fields = ['investment', 'water', 'priority'];
+    const selectedValues = {};
+    let answersCount = 0;
+    
+    document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const field = btn.dataset.field;
+            const value = btn.dataset.value;
+            
+            // Remove selected class from same field
+            document.querySelectorAll(`.option-btn[data-field="${field}"]`).forEach(b => {
+                b.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked button
+            btn.classList.add('selected');
+            
+            // Set hidden input value
+            selectedValues[field] = value;
+            document.getElementById(field).value = value;
+            
+            // Count answers
+            answersCount = Object.keys(selectedValues).length;
+            
+            // Update progress bar
+            const progress = (answersCount / 3) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Enable submit button when all 3 questions answered
+            document.getElementById('submitBtn').disabled = answersCount < 3;
+        });
+    });
+</script>
+
+</body>
+</html>

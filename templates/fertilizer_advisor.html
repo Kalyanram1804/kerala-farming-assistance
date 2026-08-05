@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizer Advisor | Kerala Farmer AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f6ec; color: #1a3a1a; }
+        .navbar { background: #1e4620; padding: 1rem 2rem; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .navbar a { color: #ffd966; text-decoration: none; margin-left: 1.5rem; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 32px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 { color: #2a5a2a; margin-bottom: 0.5rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { font-weight: 600; display: block; margin-bottom: 0.4rem; }
+        select { width: 100%; padding: 0.8rem; border-radius: 60px; border: 1px solid #ccc; font-size: 1rem; }
+        button { background: #F9A825; border: none; padding: 0.8rem; border-radius: 60px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; }
+        .result-box { background: #eef4e9; border-radius: 24px; padding: 1.5rem; margin-top: 1.5rem; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .soil-metric { background: white; border-radius: 16px; padding: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .fertilizer-item { background: white; border-radius: 12px; padding: 1rem; margin-bottom: 0.8rem; border-left: 4px solid #F9A825; }
+        .recommendation-box { background: #fff3e0; border-left: 4px solid #F9A825; padding: 1rem; border-radius: 12px; margin: 1rem 0; }
+        .alert { background: #ffebee; color: #c62828; padding: 1rem; border-radius: 12px; margin-top: 1rem; border-left: 4px solid #c62828; }
+        .back-btn { display: inline-block; margin-top: 1rem; color: #2a5a2a; text-decoration: none; }
+        .level { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; font-weight: bold; margin-left: 0.5rem; }
+        .level-low { background: #ffcdd2; color: #c62828; }
+        .level-medium { background: #fff9c4; color: #f57c00; }
+        .level-high { background: #c8e6c9; color: #2e7d32; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } .navbar { flex-direction: column; gap: 0.5rem; } }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div><i class="fas fa-leaf"></i> Kerala Farmer AI</div>
+    <div>
+        <a href="/dashboard">Home</a>
+        <a href="/crop_recommendation">Crop Advisor</a>
+        <a href="/yield_predictor">Yield Predictor</a>
+        <a href="/soil_analysis">Soil Analysis</a>
+        <a href="/fertilizer_advisor">Fertilizer Advisor</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h1><i class="fas fa-flask"></i> Fertilizer Advisor</h1>
+        <p>Get soil‑based fertilizer recommendations for your district</p>
+        <form method="POST">
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> District</label>
+                <select name="district" required>
+                    <option value="">Select a district</option>
+                    {% for d in districts %}
+                    <option value="{{ d }}">{{ d }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit"><i class="fas fa-chart-line"></i> Get Fertilizer Advice</button>
+        </form>
+
+        {% if error %}
+        <div class="alert">
+            <i class="fas fa-exclamation-triangle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if result %}
+        <div class="result-box">
+            <h3><i class="fas fa-tractor"></i> Soil Health Report – {{ result.district }}</h3>
+            <div class="grid-2">
+                <div class="soil-metric">
+                    <i class="fas fa-chart-simple"></i> <strong>Nitrogen (N)</strong><br>
+                    {{ result.N }} kg/acre
+                    <span class="level level-{{ result.N_level|lower }}">{{ result.N_level }}</span>
+                </div>
+                <div class="soil-metric">
+                    <i class="fas fa-chart-simple"></i> <strong>Phosphorus (P)</strong><br>
+                    {{ result.P }} kg/acre
+                    <span class="level level-{{ result.P_level|lower }}">{{ result.P_level }}</span>
+                </div>
+                <div class="soil-metric">
+                    <i class="fas fa-chart-simple"></i> <strong>Potassium (K)</strong><br>
+                    {{ result.K }} kg/acre
+                    <span class="level level-{{ result.K_level|lower }}">{{ result.K_level }}</span>
+                </div>
+                <div class="soil-metric">
+                    <i class="fas fa-flask"></i> <strong>Soil pH</strong><br>
+                    {{ result.ph }} &nbsp;–&nbsp; {{ result.ph_advice }}
+                </div>
+            </div>
+
+            <h4><i class="fas fa-droplet"></i> Recommended Fertilizers (kg/acre)</h4>
+            <div class="grid-2">
+                <div class="fertilizer-item">
+                    <strong><i class="fas fa-cube"></i> Urea (46% N)</strong><br>
+                    {{ result.urea }} kg/acre
+                </div>
+                <div class="fertilizer-item">
+                    <strong><i class="fas fa-cube"></i> DAP (46% P)</strong><br>
+                    {{ result.dap }} kg/acre
+                </div>
+                <div class="fertilizer-item">
+                    <strong><i class="fas fa-cube"></i> MOP (60% K)</strong><br>
+                    {{ result.mop }} kg/acre
+                </div>
+            </div>
+
+            <div class="recommendation-box">
+                <i class="fas fa-lightbulb"></i> <strong>Recommendation:</strong><br>
+                {{ result.recommendation }}
+            </div>
+
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #666;">
+                <i class="fas fa-info-circle"></i> Based on baseline requirement of N=120, P=60, K=60 kg/acre.
+                Adjust according to your crop and soil test.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+    <a href="/dashboard" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+</body>
+</html>
